@@ -1,0 +1,17 @@
+{
+  "project": "Mouboni Neon Street Portfolio",
+  "units": "meters",
+  "assets": [
+    {"id":"B1","name":"Left Corner Exchange","file":"B1_left_corner_exchange.glb","independent":true},
+    {"id":"B2","name":"Middle Left Office","file":"B2_middle_left_office.glb","independent":true},
+    {"id":"B3","name":"Right Red Projects","file":"B3_right_red_projects.glb","independent":true},
+    {"id":"B4","name":"Portfolio Billboard Building","file":"B4_portfolio_billboard.glb","independent":true},
+    {"id":"B5","name":"Central Hub","file":"B5_central_hub.glb","independent":true},
+    {"id":"B6","name":"Skill Lab","file":"B6_skill_lab.glb","independent":true},
+    {"id":"CITY","name":"Assembled Neon Street City","file":"neon_street_city.glb","independent":false}
+  ],
+  "coordinate_system": "Y-up",
+  "format": "glTF Binary (.glb)",
+  "source_generator": "scripts/build_city.py",
+  "blender_source": "blender/build_neon_street.py"
+}
