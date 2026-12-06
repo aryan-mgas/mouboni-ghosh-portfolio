@@ -96,7 +96,7 @@ function BuildingBoards(){
     {board([-4.25,1.93,-1.40],'ABOUT ME','#ffe56a',.18)}
     {board([-4.25,1.68,-1.40],'EXCHANGE · CAFE','#ff8be4',.09)}
     {board([-1.45,1.75,-1.58],'GEN AI ENGINEER','#a8f8ff',.12)}
-    {board([-1.45,1.51,-1.58],'GENPACT','#ffe56a',.11)}
+    {board([-1.45,1.51,-1.58],'ZENSAR','#ffe56a',.11)}
     {board([4.20,1.90,-1.42],'PROJECTS','#ffe56a',.17)}
     {board([4.20,1.66,-1.42],'CAMPVERSE · MEDICAREXPERT','#ffb6e9',.075)}
     {board([4.45,3.35,-1.12],'MOUBONI GHOSH','#fff3ff',.15)}

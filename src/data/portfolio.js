@@ -7,7 +7,7 @@ export const portfolio = {
   phone: '+91 7003854042',
   objective: 'B.C.A. graduate skilled in Python, C, and SQL, with experience in AI/LLM workflows, data quality evaluation, and academic software projects. Seeking an opportunity to apply technical, analytical, and problem-solving skills while continuing to grow in software development and AI engineering.',
   experience: [
-    { company: 'Genpact', role: 'Gen AI Engineer', period: 'Present', detail: 'Working in a GenAI engineering role.' },
+    { company: 'Zensar', role: 'Gen AI Engineer', period: 'Present', detail: 'Working in a GenAI engineering role.' },
     { company: 'Innodata India Pvt. Ltd.', role: 'Analyst (AI/LLM)', period: 'Previous · Remote', detail: 'Worked on AI and Large Language Model projects involving content understanding, annotation, prompt evaluation, perception labelling, data quality checks and structured data workflows.' }
   ],
   education: [
