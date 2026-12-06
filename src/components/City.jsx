@@ -2,6 +2,7 @@ import React, { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, OrbitControls, Sparkles, Text, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
+import TourRider from './TourRider.jsx';
 
 function CityModel({buildingsLit}){
   const { scene } = useGLTF('/models/neon_street_city.glb');
@@ -87,7 +88,24 @@ function ArchitecturalAccents({buildingsLit}){
     </group>;
   })}</group>;
 }
-function Scene({onSelect,buildingsLit}){
+function BuildingBoards(){
+  const board=(position,children,color='#f8efff',size=.13,rotation=[0,0,0])=><Text position={position} rotation={rotation} fontSize={size} color={color} anchorX="center" anchorY="middle" outlineWidth={.006} outlineColor="#120c1b" maxWidth={1.8}>{children}</Text>;
+  return <>
+    {board([-4.25,1.93,-1.40],'ABOUT ME','#ffe56a',.18)}
+    {board([-4.25,1.68,-1.40],'EXCHANGE · CAFE','#ff8be4',.09)}
+    {board([-1.45,1.75,-1.58],'GEN AI ENGINEER','#a8f8ff',.12)}
+    {board([-1.45,1.51,-1.58],'GENPACT','#ffe56a',.11)}
+    {board([4.20,1.90,-1.42],'PROJECTS','#ffe56a',.17)}
+    {board([4.20,1.66,-1.42],'CAMPVERSE · MEDICAREXPERT','#ffb6e9',.075)}
+    {board([4.45,3.35,-1.12],'MOUBONI GHOSH','#fff3ff',.15)}
+    {board([4.45,3.08,-1.12],'PORTFOLIO / 2026','#67f5ef',.10)}
+    {board([1.45,1.95,3.68],'SKILLS LAB','#ffe56a',.17,[0,Math.PI,0])}
+    {board([1.45,1.70,3.68],'PYTHON · AWS · SQL','#a8f8ff',.09,[0,Math.PI,0])}
+    {board([-4.15,1.95,3.68],'LEARNING HUB','#ff8be4',.16,[0,Math.PI,0])}
+    {board([-4.15,1.70,3.68],'BCA · 8 CGPA','#ffe56a',.11,[0,Math.PI,0])}
+  </>;
+}
+function Scene({onSelect,buildingsLit,tourMode,onExit,tourInput}){
   return <>
     <color attach="background" args={['#070610']} />
     <fog attach="fog" args={['#070610',19,36]} />
@@ -98,21 +116,25 @@ function Scene({onSelect,buildingsLit}){
     {buildingsLit && <group name="building-illumination"><pointLight position={[-4.25,2,-2.62]} color="#ff77df" intensity={2.8} distance={4.4}/><pointLight position={[-1.45,2,-2.68]} color="#a879ff" intensity={2.3} distance={3.8}/><pointLight position={[4.2,2,-2.6]} color="#ff6259" intensity={2.8} distance={4.5}/><pointLight position={[4.2,1.8,2.55]} color="#48edff" intensity={2.1} distance={3.8}/><pointLight position={[-4.15,2.1,2.55]} color="#ff58cf" intensity={2.6} distance={4.4}/><pointLight position={[1.45,1.9,2.58]} color="#ffe06a" intensity={2.1} distance={3.8}/></group>}
     <Suspense fallback={null}><CityModel buildingsLit={buildingsLit}/></Suspense>
     <ArchitecturalAccents buildingsLit={buildingsLit}/>
+    <BuildingBoards/>
     {/* Clickable interaction volumes sit over the independently modelled GLB buildings. */}
-    <Hotspot position={[-4.25,1.55,-2.62]} size={[2.8,3.2,2.5]} id="about" onSelect={onSelect}/>
-    <Hotspot position={[-1.45,1.35,-2.68]} size={[2.3,2.8,2.3]} id="experience" onSelect={onSelect}/>
-    <Hotspot position={[4.20,1.45,-2.60]} size={[2.8,3.0,2.5]} id="projects" onSelect={onSelect}/>
-    <Hotspot position={[4.20,1.20,2.55]} size={[2.5,2.8,2.1]} id="education" onSelect={onSelect}/>
-    <Hotspot position={[-4.15,1.65,2.55]} size={[2.9,3.3,2.4]} id="contact" onSelect={onSelect}/>
-    <Hotspot position={[1.45,1.45,2.58]} size={[2.4,2.9,2.2]} id="skills" onSelect={onSelect}/>
+    {!tourMode && <>
+      <Hotspot position={[-4.25,1.55,-2.62]} size={[2.8,3.2,2.5]} id="about" onSelect={onSelect}/>
+      <Hotspot position={[-1.45,1.35,-2.68]} size={[2.3,2.8,2.3]} id="experience" onSelect={onSelect}/>
+      <Hotspot position={[4.20,1.45,-2.60]} size={[2.8,3.0,2.5]} id="projects" onSelect={onSelect}/>
+      <Hotspot position={[4.20,1.20,2.55]} size={[2.5,2.8,2.1]} id="education" onSelect={onSelect}/>
+      <Hotspot position={[-4.15,1.65,2.55]} size={[2.9,3.3,2.4]} id="contact" onSelect={onSelect}/>
+      <Hotspot position={[1.45,1.45,2.58]} size={[2.4,2.9,2.2]} id="skills" onSelect={onSelect}/>
+    </>}
     <Text position={[-.1,3.95,1.53]} fontSize={.20} color="#27f4ed" anchorX="center" outlineWidth={.008} outlineColor="#27f4ed">NEON STREET</Text>
     <Text position={[-.1,3.30,1.53]} fontSize={.15} color="#ffd83d" anchorX="center">MOUBONI GHOSH</Text>
     <Sparkles count={70} scale={[11,4,8]} size={1.3} speed={.22} opacity={.45} color="#8b73ff" />
     <ContactShadows position={[0,-.02,0]} opacity={.45} scale={16} blur={2.5} far={8}/>
     <Environment preset="night" />
+    <TourRider active={tourMode} onExit={onExit} input={tourInput}/>
   </>;
 }
-export default function City({onSelect,buildingsLit=true}){
+export default function City({onSelect,buildingsLit=true,tourMode=false,onExit,tourInput}){
   const controls=useRef();
   useEffect(()=>{
     const focus=()=>{
@@ -125,8 +147,8 @@ export default function City({onSelect,buildingsLit=true}){
     return ()=>window.removeEventListener('focus-neon-city',focus);
   },[]);
   return <Canvas shadows dpr={[1,1.6]} camera={{position:[10,8,12],fov:37}} gl={{antialias:true,alpha:false,powerPreference:'high-performance'}}>
-    <Scene onSelect={onSelect} buildingsLit={buildingsLit}/>
-    <OrbitControls ref={controls} makeDefault enableDamping dampingFactor={.06} rotateSpeed={.65} minDistance={7} maxDistance={23} minPolarAngle={.16} maxPolarAngle={Math.PI*.49} target={[0,1,0]} />
+    <Scene onSelect={onSelect} buildingsLit={buildingsLit} tourMode={tourMode} onExit={onExit} tourInput={tourInput}/>
+    <OrbitControls ref={controls} makeDefault enabled={!tourMode} enableDamping dampingFactor={.06} rotateSpeed={.65} minDistance={7} maxDistance={23} minPolarAngle={.16} maxPolarAngle={Math.PI*.49} target={[0,1,0]} />
   </Canvas>;
 }
 useGLTF.preload('/models/neon_street_city.glb');

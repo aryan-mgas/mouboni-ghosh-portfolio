@@ -19,6 +19,11 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
+## Free-roam city tour
+Select **Have a tour** to ride through the city. Use **W/A/S/D** or the **arrow keys** to steer and ride, drag to rotate the camera, and press **Esc** or **Exit Tour** to return to the portfolio. On touch screens, use the on-screen joystick. The rider is kept within the street and collides with building footprints and major street fixtures.
+
+Run `npm.cmd test` to check the rider collision and street-boundary rules.
+
 ## Deploy to Vercel
 1. Push this folder to a GitHub repository.
 2. In Vercel, choose **Add New → Project** and import the repository.
