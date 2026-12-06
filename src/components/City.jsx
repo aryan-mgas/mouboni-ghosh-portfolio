@@ -128,7 +128,7 @@ function Scene({onSelect,buildingsLit,tourMode,onExit,tourInput}){
       <Hotspot position={[-4.15,1.65,2.55]} size={[2.9,3.3,2.4]} id="contact" onSelect={onSelect}/>
       <Hotspot position={[1.45,1.45,2.58]} size={[2.4,2.9,2.2]} id="skills" onSelect={onSelect}/>
     </>}
-    <Text position={[-.1,3.95,1.53]} fontSize={.20} color="#27f4ed" anchorX="center" outlineWidth={.008} outlineColor="#27f4ed">MOUBONI GHOSH</Text>
+    <Text position={[-.1,3.55,1.53]} fontSize={.20} color="#27f4ed" anchorX="center" outlineWidth={.008} outlineColor="#27f4ed">MOUBONI GHOSH</Text>
     <Sparkles count={70} scale={[11,4,8]} size={1.3} speed={.22} opacity={.45} color="#8b73ff" />
     <ContactShadows position={[0,-.02,0]} opacity={.45} scale={16} blur={2.5} far={8}/>
     <Environment preset="night" />
