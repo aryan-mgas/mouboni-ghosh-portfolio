@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { resolveRiderPosition } from './tourPhysics.js';
+import { getSteeringInput, resolveRiderPosition } from './tourPhysics.js';
 
 const SKIN = '#dca98f';
 const HAIR = '#302035';
@@ -225,10 +225,11 @@ export default function TourRider({ active, onExit, input: externalInput }) {
       Number(Boolean(keyboard.w || keyboard.arrowup)) - Number(Boolean(keyboard.s || keyboard.arrowdown)) - joystick.y,
       -1, 1
     );
-    const steering = THREE.MathUtils.clamp(
-      Number(Boolean(keyboard.d || keyboard.arrowright)) - Number(Boolean(keyboard.a || keyboard.arrowleft)) + joystick.x,
-      -1, 1
-    );
+    const steering = getSteeringInput({
+      left: Boolean(keyboard.a || keyboard.arrowleft),
+      right: Boolean(keyboard.d || keyboard.arrowright),
+      joystickX: joystick.x
+    });
     const targetSpeed = throttle >= 0 ? throttle * 2.35 : throttle * 1.05;
     const speed = THREE.MathUtils.damp(input.current.speed || 0, targetSpeed, 3.7, dt);
     input.current.speed = speed;

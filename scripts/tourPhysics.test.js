@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canOccupyRider, resolveRiderPosition } from '../src/components/tourPhysics.js';
+import { canOccupyRider, getSteeringInput, resolveRiderPosition } from '../src/components/tourPhysics.js';
 
 test('the tour starts in the open central street', () => {
   assert.equal(canOccupyRider(0, 0), true);
@@ -28,4 +28,11 @@ test('the rider remains inside the city boundary', () => {
 test('street fixtures block the rider without blocking the main road', () => {
   assert.equal(canOccupyRider(-.1, 1.35), false);
   assert.equal(canOccupyRider(0, .7), true);
+});
+
+test('A and D steer left and right from the rider view', () => {
+  assert.equal(getSteeringInput({ left: true }), 1);
+  assert.equal(getSteeringInput({ right: true }), -1);
+  assert.equal(getSteeringInput({ joystickX: -1 }), 1);
+  assert.equal(getSteeringInput({ joystickX: 1 }), -1);
 });

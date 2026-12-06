@@ -89,7 +89,9 @@ function ArchitecturalAccents({buildingsLit}){
   })}</group>;
 }
 function BuildingBoards(){
-  const board=(position,children,color='#f8efff',size=.13,rotation=[0,0,0])=><Text position={position} rotation={rotation} fontSize={size} color={color} anchorX="center" anchorY="middle" outlineWidth={.006} outlineColor="#120c1b" maxWidth={1.8}>{children}</Text>;
+  const board=(position,children,color='#f8efff',size=.13)=>{
+    return <Text position={position} rotation={[0,0,0]} fontSize={size} color={color} anchorX="center" anchorY="middle" outlineWidth={.006} outlineColor="#120c1b" maxWidth={1.8}>{children}</Text>;
+  };
   return <>
     {board([-4.25,1.93,-1.40],'ABOUT ME','#ffe56a',.18)}
     {board([-4.25,1.68,-1.40],'EXCHANGE · CAFE','#ff8be4',.09)}
@@ -99,10 +101,10 @@ function BuildingBoards(){
     {board([4.20,1.66,-1.42],'CAMPVERSE · MEDICAREXPERT','#ffb6e9',.075)}
     {board([4.45,3.35,-1.12],'MOUBONI GHOSH','#fff3ff',.15)}
     {board([4.45,3.08,-1.12],'PORTFOLIO / 2026','#67f5ef',.10)}
-    {board([1.45,1.95,3.68],'SKILLS LAB','#ffe56a',.17,[0,Math.PI,0])}
-    {board([1.45,1.70,3.68],'PYTHON · AWS · SQL','#a8f8ff',.09,[0,Math.PI,0])}
-    {board([-4.15,1.95,3.68],'LEARNING HUB','#ff8be4',.16,[0,Math.PI,0])}
-    {board([-4.15,1.70,3.68],'BCA · 8 CGPA','#ffe56a',.11,[0,Math.PI,0])}
+    {board([1.45,1.95,3.68],'SKILLS LAB','#ffe56a',.17)}
+    {board([1.45,1.70,3.68],'PYTHON · AWS · SQL','#a8f8ff',.09)}
+    {board([-4.15,1.95,3.68],'LEARNING HUB','#ff8be4',.16)}
+    {board([-4.15,1.70,3.68],'BCA · 8 CGPA','#ffe56a',.11)}
   </>;
 }
 function Scene({onSelect,buildingsLit,tourMode,onExit,tourInput}){
@@ -126,8 +128,7 @@ function Scene({onSelect,buildingsLit,tourMode,onExit,tourInput}){
       <Hotspot position={[-4.15,1.65,2.55]} size={[2.9,3.3,2.4]} id="contact" onSelect={onSelect}/>
       <Hotspot position={[1.45,1.45,2.58]} size={[2.4,2.9,2.2]} id="skills" onSelect={onSelect}/>
     </>}
-    <Text position={[-.1,3.95,1.53]} fontSize={.20} color="#27f4ed" anchorX="center" outlineWidth={.008} outlineColor="#27f4ed">NEON STREET</Text>
-    <Text position={[-.1,3.30,1.53]} fontSize={.15} color="#ffd83d" anchorX="center">MOUBONI GHOSH</Text>
+    <Text position={[-.1,3.95,1.53]} fontSize={.20} color="#27f4ed" anchorX="center" outlineWidth={.008} outlineColor="#27f4ed">MOUBONI GHOSH</Text>
     <Sparkles count={70} scale={[11,4,8]} size={1.3} speed={.22} opacity={.45} color="#8b73ff" />
     <ContactShadows position={[0,-.02,0]} opacity={.45} scale={16} blur={2.5} far={8}/>
     <Environment preset="night" />

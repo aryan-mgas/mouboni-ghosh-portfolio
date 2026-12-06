@@ -24,6 +24,11 @@ const CIRCLES = [
 
 function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
 
+// In the trailing camera's view, positive yaw turns the rider toward screen-left.
+export function getSteeringInput({ left = false, right = false, joystickX = 0 }) {
+  return clamp(Number(left) - Number(right) - joystickX, -1, 1);
+}
+
 export function canOccupyRider(x, z, radius = RIDER_RADIUS) {
   if (x < WORLD.minX || x > WORLD.maxX || z < WORLD.minZ || z > WORLD.maxZ) return false;
   if (BOXES.some(b => x + radius > b.minX && x - radius < b.maxX && z + radius > b.minZ && z - radius < b.maxZ)) return false;
