@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canOccupyRider, getSteeringInput, resolveRiderPosition } from '../src/components/tourPhysics.js';
+import { canOccupyRider, getSteeringInput, resolveRiderPosition, resolveTourCameraDistance } from '../src/components/tourPhysics.js';
+import { CITY_BUILDINGS } from '../src/components/cityLayout.js';
 
 test('the tour starts in the open central street', () => {
   assert.equal(canOccupyRider(0, 0), true);
@@ -20,8 +21,8 @@ test('axis-separated movement lets the rider slide along a building edge', () =>
 });
 
 test('the rider remains inside the city boundary', () => {
-  const result = resolveRiderPosition({ x: 5.5, z: 0 }, 2, 0);
-  assert.ok(result.x <= 5.72);
+  const result = resolveRiderPosition({ x: 7.5, z: 0 }, 2, 0);
+  assert.ok(result.x <= 7.72);
   assert.equal(canOccupyRider(result.x, result.z), true);
 });
 
@@ -35,4 +36,14 @@ test('A and D steer left and right from the rider view', () => {
   assert.equal(getSteeringInput({ right: true }), -1);
   assert.equal(getSteeringInput({ joystickX: -1 }), 1);
   assert.equal(getSteeringInput({ joystickX: 1 }), -1);
+});
+
+test('the city has one dedicated building for each of the nine CV sections', () => {
+  assert.equal(CITY_BUILDINGS.length, 9);
+  assert.equal(new Set(CITY_BUILDINGS.map(building=>building.section)).size, 9);
+});
+
+test('the follow camera shortens its path before a building occludes the rider', () => {
+  assert.ok(Math.abs(resolveTourCameraDistance(7, 2) - 1.66) < 1e-9);
+  assert.equal(resolveTourCameraDistance(7, Number.POSITIVE_INFINITY), 7);
 });

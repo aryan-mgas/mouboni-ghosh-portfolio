@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { getSteeringInput, resolveRiderPosition } from './tourPhysics.js';
+import { getSteeringInput, resolveRiderPosition, resolveTourCameraDistance } from './tourPhysics.js';
 
 const SKIN = '#dca98f';
 const HAIR = '#302035';
@@ -157,6 +157,7 @@ export default function TourRider({ active, onExit, input: externalInput }) {
   const keys = useRef({});
   const cameraOrbit = useRef({ yaw: .58, lift: 1.0 });
   const pointer = useRef({ down: false, x: 0, y: 0 });
+  const cameraRaycaster = useRef(new THREE.Raycaster());
   const { camera, gl } = useThree();
 
   useEffect(() => {
@@ -170,9 +171,9 @@ export default function TourRider({ active, onExit, input: externalInput }) {
       cameraOrbit.current = { yaw: .58, lift: 1.0 };
       return undefined;
     }
-    camera.fov = 47;
+    camera.fov = 49;
     camera.updateProjectionMatrix();
-    camera.position.set(2.3, 3, -3.5);
+    camera.position.set(4.4, 8, -6.3);
     camera.lookAt(0, 1, 0);
     const down = event => {
       const key = event.key.toLowerCase();
@@ -256,13 +257,23 @@ export default function TourRider({ active, onExit, input: externalInput }) {
     heading.current.position.y = .008 + Math.sin(state.clock.elapsedTime * 9) * Math.min(Math.abs(speed) * .003, .009);
 
     const orbitYaw = headingYaw + cameraOrbit.current.yaw;
+    const focus = root.current.position.clone().add(new THREE.Vector3(0, 1.02, 0));
     const desiredCamera = root.current.position.clone().add(new THREE.Vector3(
-      Math.sin(orbitYaw) * 4.2,
-      1.30 + cameraOrbit.current.lift,
-      -Math.cos(orbitYaw) * 4.2
+      Math.sin(orbitYaw) * 7.5,
+      6.5 + cameraOrbit.current.lift,
+      -Math.cos(orbitYaw) * 7.5
     ));
+    const cameraOffset = desiredCamera.clone().sub(focus);
+    const desiredDistance = cameraOffset.length();
+    const cameraDirection = cameraOffset.normalize();
+    const obstacles = state.scene.getObjectByName('tour-camera-obstacles');
+    if (obstacles) {
+      cameraRaycaster.current.set(focus, cameraDirection);
+      const blocker = cameraRaycaster.current.intersectObject(obstacles, true).find(hit=>hit.object.userData.blocksTourCamera);
+      if (blocker) desiredCamera.copy(focus).addScaledVector(cameraDirection, resolveTourCameraDistance(desiredDistance, blocker.distance));
+    }
     camera.position.lerp(desiredCamera, 1 - Math.exp(-4.8 * dt));
-    camera.lookAt(root.current.position.x, root.current.position.y + 1.02, root.current.position.z);
+    camera.lookAt(focus);
   });
 
   if (!active) return null;

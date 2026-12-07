@@ -24,6 +24,11 @@ Select **Have a tour** to ride through the city. Use **W/A/S/D** or the **arrow 
 
 Run `npm.cmd test` to check the rider collision and street-boundary rules.
 
+## City sections and building lights
+The city now has nine dedicated buildings for the Career Objective, Academic Qualifications, Internship Experience, Projects, Languages, Technical Skills, Certifications, Soft Skills and Achievements sections. The route and city platform have been widened for free-roam riding, and the follow camera tracks the rider from a higher, wider view. The **Buildings On/Off** control dims or illuminates building windows, signs and building-mounted glow; streetlights and general scene lighting stay on.
+
+Soft-skills content was not present in the portfolio data used for this update, so that building is ready for the section but does not invent CV details.
+
 ## Deploy to Vercel
 1. Push this folder to a GitHub repository.
 2. In Vercel, choose **Add New → Project** and import the repository.
