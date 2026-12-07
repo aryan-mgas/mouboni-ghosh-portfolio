@@ -1,4 +1,4 @@
-import { CITY_BOUNDS, CITY_BUILDINGS } from './cityLayout.js';
+import { CITY_BOUNDS, CITY_BUILDINGS, getBuildingWorldFootprint } from './cityLayout.js';
 
 export const RIDER_RADIUS = 0.28;
 
@@ -10,18 +10,26 @@ const WORLD = {
 };
 
 // Building footprints plus solid street fixtures. Player radius is added at query time.
-const BUILDING_BOXES = CITY_BUILDINGS.map(({ position: [x, z], size: [width, , depth] }) => ({
+const BUILDING_BOXES = CITY_BUILDINGS.map(building => {
+  const [width, depth] = getBuildingWorldFootprint(building);
+  const [x, z] = building.position;
+  return {
   minX: x - width / 2,
   maxX: x + width / 2,
   minZ: z - depth / 2,
   maxZ: z + depth / 2
-}));
+  };
+});
 
 const FIXTURE_BOXES = [
   { minX: 2.98, maxX: 3.52, minZ: 3.10, maxZ: 3.60 }, // utility cabinet
   { minX: -4.64, maxX: -2.88, minZ: .93, maxZ: 1.08 }, // low rail
   { minX: -4.64, maxX: -2.88, minZ: 3.92, maxZ: 4.08 },
-  { minX: -1.78, maxX: .31, minZ: 2.57, maxZ: 3.79 } // parked bicycles
+  { minX: -1.78, maxX: .31, minZ: 2.57, maxZ: 3.79 }, // parked bicycles
+  { minX: -7.62, maxX: -6.38, minZ: 3.18, maxZ: 4.42 }, // west garden planter
+  { minX: 6.38, maxX: 7.62, minZ: 3.18, maxZ: 4.42 }, // east garden planter
+  { minX: -5.22, maxX: -3.98, minZ: -6.44, maxZ: -5.20 }, // rear gardens
+  { minX: 3.98, maxX: 5.22, minZ: -6.44, maxZ: -5.20 }
 ];
 
 const BOXES = [...BUILDING_BOXES, ...FIXTURE_BOXES];

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canOccupyRider, getSteeringInput, resolveRiderPosition, resolveTourCameraDistance } from '../src/components/tourPhysics.js';
-import { CITY_BUILDINGS } from '../src/components/cityLayout.js';
+import { CITY_BUILDINGS, getBuildingWorldFootprint } from '../src/components/cityLayout.js';
 
 test('the tour starts in the open central street', () => {
   assert.equal(canOccupyRider(0, 0), true);
@@ -41,6 +41,15 @@ test('A and D steer left and right from the rider view', () => {
 test('the city has one dedicated building for each of the nine CV sections', () => {
   assert.equal(CITY_BUILDINGS.length, 9);
   assert.equal(new Set(CITY_BUILDINGS.map(building=>building.section)).size, 9);
+});
+
+test('the three added section buildings face the entry and have dedicated street footprints', () => {
+  const annexKeys = ['certifications', 'soft-skills', 'achievements'];
+  const annexes = annexKeys.map(key=>CITY_BUILDINGS.find(building=>building.key===key));
+  assert.ok(annexes.every(building=>building && building.facing===0));
+  assert.deepEqual(getBuildingWorldFootprint(annexes[0]),[1.55,1.75]);
+  assert.ok(annexes.every(({position:[x,z]})=>canOccupyRider(x,z)===false));
+  assert.equal(canOccupyRider(0,0),true);
 });
 
 test('the follow camera shortens its path before a building occludes the rider', () => {

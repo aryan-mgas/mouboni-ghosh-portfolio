@@ -155,7 +155,7 @@ export default function TourRider({ active, onExit, input: externalInput }) {
   const localInput = useRef({ joystick: { x: 0, y: 0 } });
   const input = externalInput || localInput;
   const keys = useRef({});
-  const cameraOrbit = useRef({ yaw: .58, lift: 1.0 });
+  const cameraOrbit = useRef({ yaw: .35, lift: .38 });
   const pointer = useRef({ down: false, x: 0, y: 0 });
   const cameraRaycaster = useRef(new THREE.Raycaster());
   const { camera, gl } = useThree();
@@ -168,12 +168,12 @@ export default function TourRider({ active, onExit, input: externalInput }) {
       camera.lookAt(0, 1, 0);
       keys.current = {};
       input.current.joystick = { x: 0, y: 0 };
-      cameraOrbit.current = { yaw: .58, lift: 1.0 };
+      cameraOrbit.current = { yaw: .35, lift: .38 };
       return undefined;
     }
     camera.fov = 49;
     camera.updateProjectionMatrix();
-    camera.position.set(4.4, 8, -6.3);
+    camera.position.set(1.3, 2.65, -3.2);
     camera.lookAt(0, 1, 0);
     const down = event => {
       const key = event.key.toLowerCase();
@@ -259,9 +259,9 @@ export default function TourRider({ active, onExit, input: externalInput }) {
     const orbitYaw = headingYaw + cameraOrbit.current.yaw;
     const focus = root.current.position.clone().add(new THREE.Vector3(0, 1.02, 0));
     const desiredCamera = root.current.position.clone().add(new THREE.Vector3(
-      Math.sin(orbitYaw) * 7.5,
-      6.5 + cameraOrbit.current.lift,
-      -Math.cos(orbitYaw) * 7.5
+      Math.sin(orbitYaw) * 4.05,
+      2.35 + cameraOrbit.current.lift,
+      -Math.cos(orbitYaw) * 4.05
     ));
     const cameraOffset = desiredCamera.clone().sub(focus);
     const desiredDistance = cameraOffset.length();
